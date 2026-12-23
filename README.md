@@ -55,10 +55,14 @@ University of Kyiv, 2026.
 
 ![Scatter plot of BLEU against BERTScore F1 for the seven text types. BLEU spreads from 19.5 to 49.8, while BERTScore F1 stays inside a narrow 90.7 to 94.1 band, so the surface metric varies far more across text types than the semantic one.](docs/metrics_bleu_vs_bertscore.png)
 
-*BLEU ranges over a factor of 2.5 across text types, while BERTScore F1 moves
-only 3.4 points: a low BLEU here signals different wording, not lost meaning.
+*Across text types BLEU ranges from 19.5 to 49.8 and BERTScore F1 from 90.7 to
+94.1. A low BLEU may come from different wording.
 Exact figures are in the table above. Regenerate the plot with
 `python scripts/plot_metrics.py`.*
+
+The reference is the official Ukrainian localization. The translations are by `gemini-3.1-flash-lite`;
+BERTScore uses `xlm-roberta-base` without baseline rescaling, so its absolute values are high. Metrics are
+computed on 4,990 pairs: two were excluded because of broken markup in the reference.
 
 METEOR is NLTK's implementation, whose stemmer and synonym lookup are English-only, so on Ukrainian it counts
 exact word-form matches. It is comparable across the text types above, not with METEOR reported elsewhere;
@@ -95,9 +99,9 @@ Full technical documentation: [TECHNICAL.md](TECHNICAL.md)
 | `dialogue` | fallback | "I'll help you find it." |
 | `narrative` | `*...*` | `*The door swings open.*` |
 | `telepathic` | `((*...*))` | `((*flesh-walker, tongue-talker*))` |
-| `mechanic_description` | contains `<LSTag` | "Deals 1d4 Poison damage..." |
+| `mechanic_description` | contains `<LSTag` | `Deals <LSTag ...>Poison</LSTag> damage` |
 | `book_or_document` | `[Descriptive prefix...]` | "[A tattered journal entry.]" |
-| `ui_short` | length <30, no punctuation | "Attack", "Cancel" |
+| `ui_short` | length <30, no final punctuation | "Attack", "Cancel" |
 | `ui_keybind` | starts with `[GLO_`, `[GEN_`, `[IE_` | "[GLO_Action_...]" |
 
 ---
@@ -130,18 +134,18 @@ Localization/
 ## Running
 
 ```bash
-# Steps 1-4: build the corpus (~2-3 minutes)
+# Steps 1-5: build the corpus (~2-3 minutes)
 python src/extract.py
 python src/align.py
 python src/classify.py
 python src/filter.py
 python src/make_sample.py   # stratified sample of 4,992 records
 
-# Step 5: Gemini translation (run daily, resumes automatically)
+# Step 6: Gemini translation (run daily, resumes automatically)
 python src/gemini.py              # full run
 python src/gemini.py --limit 10   # test: 10 records
 
-# Steps 6-8: assembly and metrics
+# Steps 7-9: assembly and metrics
 python src/build.py
 python src/stats.py
 python src/validate.py
@@ -169,12 +173,12 @@ bg3-corpus/
 │   ├── stats.py               # descriptive statistics
 │   └── validate.py            # MT metrics
 ├── prompts/
-│   └── gemini_v1.txt          # prompt (v3, final)
-├── examples/                  # illustrative samples (10-20 records/type)
+│   └── gemini_v1.txt          # prompt, final version
+├── examples/                  # illustrative samples (10-20 records per file)
 ├── tests/                     # pytest: Gemini error handling, pure stage functions
 ├── TECHNICAL.md               # full technical documentation
 ├── requirements.txt
-├── requirements-dev.txt       # ruff, pytest, matplotlib; runtime deps stay separate
+├── requirements-dev.txt       # ruff, pytest, matplotlib
 ├── LICENSE                    # MIT for the code; data licensed separately
 └── README.md
 ```

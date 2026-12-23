@@ -50,9 +50,13 @@
 
 ![Точкова діаграма BLEU проти BERTScore F1 для семи типів тексту. BLEU розкидана від 19.5 до 49.8, тоді як BERTScore F1 тримається у вузькій смузі 90.7-94.1: поверхнева метрика змінюється по типах тексту значно сильніше за семантичну.](docs/metrics_bleu_vs_bertscore.png)
 
-*BLEU по типах тексту гуляє в 2.5 раза, а BERTScore F1 зсувається лише на 3.4
-пункти: низька BLEU тут означає інший добір слів, а не втрачений зміст. Точні
-числа — у таблиці вище. Перебудувати графік: `python scripts/plot_metrics.py`.*
+*BLEU по типах тексту змінюється від 19.5 до 49.8, BERTScore F1 від 90.7 до
+94.1. Низька BLEU може бути наслідком іншого добору слів. Точні числа є в
+таблиці вище. Перебудувати графік: `python scripts/plot_metrics.py`.*
+
+Еталоном є офіційна українська локалізація. Перекладав `gemini-3.1-flash-lite`, BERTScore рахує
+`xlm-roberta-base` без нормалізації за базовою лінією, тож його абсолютні значення високі. Метрики
+пораховано на 4 990 парах: дві вилучено через пошкоджену розмітку в еталоні.
 
 METEOR рахується реалізацією NLTK, у якої стемер і пошук синонімів лише англійські, тож на українському тексті
 він враховує тільки точні збіги словоформ. Його можна порівнювати між типами тексту вище, але не з METEOR з інших
@@ -89,9 +93,9 @@ Localization/
 | `dialogue` | fallback | "I'll help you find it." |
 | `narrative` | `*...*` | `*The door swings open.*` |
 | `telepathic` | `((*...*))` | `((*flesh-walker, tongue-talker*))` |
-| `mechanic_description` | містить `<LSTag` | "Deals 1d4 Poison damage..." |
+| `mechanic_description` | містить `<LSTag` | `Deals <LSTag ...>Poison</LSTag> damage` |
 | `book_or_document` | `[Описовий префікс...]` | "[A tattered journal entry.]" |
-| `ui_short` | довжина <30, без пунктуації | "Attack", "Cancel" |
+| `ui_short` | довжина <30, без кінцевої пунктуації | "Attack", "Cancel" |
 | `ui_keybind` | починається з `[GLO_`, `[GEN_`, `[IE_` | "[GLO_Action_...]" |
 
 ---
@@ -123,18 +127,18 @@ Localization/
 ## Запуск
 
 ```bash
-# Кроки 1-4: побудова корпусу (~2-3 хвилини)
+# Кроки 1-5: побудова корпусу (~2-3 хвилини)
 python src/extract.py
 python src/align.py
 python src/classify.py
 python src/filter.py
 python src/make_sample.py   # стратифікована вибірка 4 992 записів
 
-# Крок 5: Gemini-переклад (запускати щодня, resume автоматичний)
+# Крок 6: Gemini-переклад (запускати щодня, resume автоматичний)
 python src/gemini.py              # повний прогін
 python src/gemini.py --limit 10   # тест: 10 записів
 
-# Кроки 6-8: збірка і метрики
+# Кроки 7-9: збірка і метрики
 python src/build.py
 python src/stats.py
 python src/validate.py
@@ -160,12 +164,12 @@ bg3-corpus/
 │   ├── stats.py               # описова статистика
 │   └── validate.py            # MT-метрики
 ├── prompts/
-│   └── gemini_v1.txt          # промпт (v3, фінальний)
-├── examples/                  # ілюстративні вибірки (10-20 записів/тип)
+│   └── gemini_v1.txt          # промпт, фінальна версія
+├── examples/                  # ілюстративні вибірки (10-20 записів у файлі)
 ├── tests/                     # pytest: обробка помилок Gemini, чисті функції етапів
 ├── TECHNICAL.md               # повна технічна документація
 ├── requirements.txt
-├── requirements-dev.txt       # ruff, pytest, matplotlib; рантайм лежить окремо
+├── requirements-dev.txt       # ruff, pytest, matplotlib
 ├── LICENSE                    # MIT для коду; дані — окремо
 └── README.md
 ```
