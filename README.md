@@ -22,9 +22,10 @@ University of Kyiv, 2026.
 | Resource | Link |
 | --- | --- |
 | **Pipeline code (this repository)** | <https://github.com/ZavarOvek/bg3-corpus> |
-| **Corpus and results (Google Drive)** | <https://drive.google.com/drive/folders/1PHGYLNj4pqAisXkIUog3smQXU3fxoZIZ?usp=sharing> |
+| **Metrics and statistics (Google Drive)** | <https://drive.google.com/drive/folders/1JhIyjDpKATmoUIS8dRISauYYoHG6Kq2d> |
 
-> The corpus is hosted on Google Drive due to file size (~120 MB).
+> The corpus itself is not published, because the texts belong to Larian Studios.
+> The pipeline rebuilds it from the files of your own copy of the game.
 
 ---
 
@@ -183,8 +184,8 @@ bg3-corpus/
 └── README.md
 ```
 
-**Corpus and results** (corpus.jsonl, validation_raw.jsonl, stats.md, etc.)
-are on [Google Drive](https://drive.google.com/drive/folders/1PHGYLNj4pqAisXkIUog3smQXU3fxoZIZ?usp=sharing).
+**Metrics and statistics** (`validation_results.md`, `stats.md`) are on
+[Google Drive](https://drive.google.com/drive/folders/1JhIyjDpKATmoUIS8dRISauYYoHG6Kq2d).
 
 ---
 
@@ -192,7 +193,7 @@ are on [Google Drive](https://drive.google.com/drive/folders/1PHGYLNj4pqAisXkIUo
 
 ```bibtex
 @thesis{bg3corpus2026,
-  author = {Karmana},
+  author = {Karpenko, Yurii},
   title  = {Створення поліфункціонального паралельного англо-українського
             корпусу текстів на основі контенту відеоігор},
   school = {Taras Shevchenko National University of Kyiv},

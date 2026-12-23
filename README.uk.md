@@ -17,9 +17,10 @@
 | Ресурс | Посилання |
 |--------|-----------|
 | **Код пайплайну (цей репозиторій)** | https://github.com/ZavarOvek/bg3-corpus |
-| **Корпус і результати (Google Drive)** | https://drive.google.com/drive/folders/1PHGYLNj4pqAisXkIUog3smQXU3fxoZIZ?usp=sharing |
+| **Метрики і статистика (Google Drive)** | https://drive.google.com/drive/folders/1JhIyjDpKATmoUIS8dRISauYYoHG6Kq2d |
 
-> Корпус розміщено на Google Drive через великий розмір файлів (~120 MB).
+> Сам корпус не опубліковано, бо тексти належать Larian Studios. Пайплайн збирає
+> його з файлів твоєї копії гри.
 
 ---
 
@@ -174,7 +175,7 @@ bg3-corpus/
 └── README.md
 ```
 
-**Корпус і результати** (corpus.jsonl, validation_raw.jsonl, stats.md тощо) — на [Google Drive](https://drive.google.com/drive/folders/1PHGYLNj4pqAisXkIUog3smQXU3fxoZIZ?usp=sharing).
+**Метрики і статистика** (`validation_results.md`, `stats.md`) лежать на [Google Drive](https://drive.google.com/drive/folders/1JhIyjDpKATmoUIS8dRISauYYoHG6Kq2d).
 
 ---
 
@@ -182,7 +183,7 @@ bg3-corpus/
 
 ```bibtex
 @thesis{bg3corpus2026,
-  author = {Karmana},
+  author = {Карпенко, Юрій},
   title  = {Створення поліфункціонального паралельного англо-українського
             корпусу текстів на основі контенту відеоігор},
   school = {Київський національний університет імені Тараса Шевченка},
