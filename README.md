@@ -11,8 +11,8 @@ A pipeline for building an English-Ukrainian parallel corpus from the
 localization texts of Baldur's Gate 3, with automatic translation via the
 Google Gemini API and computation of MT quality metrics.
 
-The practical part of the bachelor's thesis **"Building a Parallel Corpus for
-Machine Translation Based on Video Game Texts"** — Taras Shevchenko National
+The practical part of the bachelor's thesis **"Creating a Multifunctional
+Parallel English-Ukrainian Text Corpus Based on Video Game Content"** — Taras Shevchenko National
 University of Kyiv, 2026.
 
 ---
@@ -189,8 +189,8 @@ are on [Google Drive](https://drive.google.com/drive/folders/1PHGYLNj4pqAisXkIUo
 ```bibtex
 @thesis{bg3corpus2026,
   author = {Karmana},
-  title  = {Створення паралельного корпусу для машинного перекладу
-            на основі текстів відеоігор},
+  title  = {Створення поліфункціонального паралельного англо-українського
+            корпусу текстів на основі контенту відеоігор},
   school = {Taras Shevchenko National University of Kyiv},
   year   = {2026},
   type   = {Bachelor's thesis},
